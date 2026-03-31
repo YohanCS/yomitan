@@ -250,6 +250,14 @@ export class API {
     }
 
     /**
+     * @param {string} expression
+     * @returns {Promise<string>}
+     */
+    fetchLlmDefinition(expression) {
+        return this._invoke('fetchLlmDefinition', {expression});
+    }
+
+    /**
      * @returns {Promise<import('api').ApiReturn<'purgeDatabase'>>}
      */
     purgeDatabase() {

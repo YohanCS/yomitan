@@ -399,6 +399,7 @@ export class AnkiNoteBuilder {
         let injectClipboardImage = false;
         let injectClipboardText = false;
         let injectPopupSelectionText = false;
+        let injectLlmDefinition = false;
         /** @type {import('anki-note-builder').TextFuriganaDetails[]} */
         const textFuriganaDetails = [];
         /** @type {import('api').InjectAnkiNoteMediaDictionaryMediaDetails[]} */
@@ -423,6 +424,7 @@ export class AnkiNoteBuilder {
                         dictionaryMediaDetails.push({dictionary, path});
                     }
                     break;
+                case 'llmDefinition': injectLlmDefinition = true; break;
             }
         }
 
@@ -461,6 +463,7 @@ export class AnkiNoteBuilder {
 
         // Inject media
         const popupSelectionText = injectPopupSelectionText ? this._getPopupSelectionText() : null;
+        const llmDefinitionPromise = injectLlmDefinition ? this._api.fetchLlmDefinition(dictionaryEntryDetails.term || dictionaryEntryDetails.character) : null;
         const injectedMedia = await this._api.injectAnkiNoteMedia(
             timestamp,
             dictionaryEntryDetails,
@@ -471,6 +474,7 @@ export class AnkiNoteBuilder {
         );
         const {audioFileName, screenshotFileName, clipboardImageFileName, clipboardText, dictionaryMedia: dictionaryMediaArray, errors} = injectedMedia;
         const textFurigana = textFuriganaPromise !== null ? await textFuriganaPromise : [];
+        const llmDefinition = llmDefinitionPromise !== null ? await llmDefinitionPromise : null;
 
         // Format results
         /** @type {import('anki-templates').DictionaryMedia} */
@@ -490,6 +494,7 @@ export class AnkiNoteBuilder {
             clipboardImage: (typeof clipboardImageFileName === 'string' ? {value: clipboardImageFileName} : void 0),
             clipboardText: (typeof clipboardText === 'string' ? {value: clipboardText} : void 0),
             popupSelectionText: (typeof popupSelectionText === 'string' ? {value: popupSelectionText} : void 0),
+            llmDefinition: (typeof llmDefinition === 'string' ? {value: llmDefinition} : void 0),
             textFurigana,
             dictionaryMedia,
         };

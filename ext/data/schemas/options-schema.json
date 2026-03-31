@@ -1002,7 +1002,8 @@
                                     "apiKey",
                                     "downloadTimeout",
                                     "forceSync",
-                                    "noteDupeCheckFirst"
+                                    "noteDupeCheckFirst",
+                                    "llm"
                                 ],
                                 "properties": {
                                     "enable": {
@@ -1182,6 +1183,34 @@
                                     "noteDupeCheckFirst": {
                                         "type": "boolean",
                                         "default": false
+                                    },
+                                    "llm": {
+                                        "type": "object",
+                                        "required": [
+                                            "enabled",
+                                            "provider",
+                                            "apiKey",
+                                            "customPrompt"
+                                        ],
+                                        "properties": {
+                                            "enabled": {
+                                                "type": "boolean",
+                                                "default": false
+                                            },
+                                            "provider": {
+                                                "type": "string",
+                                                "enum": ["deepseek", "gemini"],
+                                                "default": "deepseek"
+                                            },
+                                            "apiKey": {
+                                                "type": "string",
+                                                "default": ""
+                                            },
+                                            "customPrompt": {
+                                                "type": "string",
+                                                "default": "You are a dictionary assistant. The user will provide a word. Provide a concise Japanese translation on the first line, and a concise English translation on the second line. Do not include any other text, markdown, or explanations."
+                                            }
+                                        }
                                     }
                                 }
                             },

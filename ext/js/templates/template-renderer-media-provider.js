@@ -105,6 +105,7 @@ export class TemplateRendererMediaProvider {
             case 'textFurigana': return this._getTextFurigana(media, args[1], namedArgs, 'furiganaHtml');
             case 'textFuriganaPlain': return this._getTextFurigana(media, args[1], namedArgs, 'furiganaPlain');
             case 'dictionaryMedia': return this._getDictionaryMedia(media, args[1], namedArgs);
+            case 'llmDefinition': return this._getSimpleMediaData(media, 'llmDefinition');
             default: return null;
         }
     }

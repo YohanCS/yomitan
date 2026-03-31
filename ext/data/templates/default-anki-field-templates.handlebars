@@ -488,3 +488,7 @@
 {{/inline}}
 
 {{~> (lookup . "marker") ~}}
+
+{{#*inline "llm-definition"}}
+    {{~#if (hasMedia "llmDefinition")}}{{{getMedia "llmDefinition"}}}{{/if~}}
+{{/inline}}

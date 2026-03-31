@@ -2192,6 +2192,52 @@
                 <button type="button" class="icon-button"><span class="icon-button-inner"><span class="icon" data-icon="material-right-arrow"></span></span></button>
             </div>
         </div></div>
+        <div class="settings-item"><div class="settings-item-inner">
+            <div class="settings-item-left">
+                <div class="settings-item-label">LLM-powered definitions</div>
+                <div class="settings-item-description">
+                    Automatically generate Japanese and English translations using an LLM API when adding cards to Anki.
+                </div>
+            </div>
+            <div class="settings-item-right">
+                <label class="toggle"><input type="checkbox" data-setting="anki.llm.enabled" id="anki-llm-enabled"><span class="toggle-body"><span class="toggle-track"></span><span class="toggle-knob"></span></span></label>
+            </div>
+        </div></div>
+        <div class="settings-item" id="anki-llm-settings" hidden><div class="settings-item-inner settings-item-inner-wrappable">
+            <div class="settings-item-left">
+                <div class="settings-item-label">LLM Provider</div>
+                <div class="settings-item-description">Select the LLM service to use for generating definitions.</div>
+            </div>
+            <div class="settings-item-right">
+                <select data-setting="anki.llm.provider">
+                    <option value="deepseek">DeepSeek</option>
+                    <option value="gemini">Gemini</option>
+                </select>
+            </div>
+        </div></div>
+        <div class="settings-item" id="anki-llm-api-key-container" hidden><div class="settings-item-inner settings-item-inner-wrappable">
+            <div class="settings-item-left">
+                <div class="settings-item-label">LLM API Key</div>
+                <div class="settings-item-description">
+                    Your API key for the selected LLM provider. This is stored locally and never sent to Yomitan servers.
+                    <br><a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">Get DeepSeek API Key</a> | <a href="https://ai.google.dev/" target="_blank" rel="noopener noreferrer">Get Gemini API Key</a>
+                </div>
+            </div>
+            <div class="settings-item-right">
+                <input type="password" placeholder="Paste your API key here" spellcheck="false" autocomplete="off" data-setting="anki.llm.apiKey" id="anki-llm-api-key-input">
+            </div>
+        </div></div>
+        <div class="settings-item" id="anki-llm-prompt-container" hidden><div class="settings-item-inner settings-item-inner-wrappable">
+            <div class="settings-item-left">
+                <div class="settings-item-label">Custom LLM Prompt</div>
+                <div class="settings-item-description">
+                    Customize the prompt sent to the LLM. The word will be automatically passed to the LLM.
+                </div>
+            </div>
+            <div class="settings-item-right">
+                <textarea data-setting="anki.llm.customPrompt" rows="4" style="width: 100%; font-family: monospace; font-size: 12px; padding: 8px;"></textarea>
+            </div>
+        </div></div>
     </div>
 
     <!-- Clipboard -->

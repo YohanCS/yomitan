@@ -63,6 +63,7 @@ export function getStandardFieldMarkers(type, language = 'ja') {
                 'sentence-furigana-plain',
                 'tags',
                 'url',
+                'llm-definition',
             ];
             if (language === 'ja') {
                 markers.push(

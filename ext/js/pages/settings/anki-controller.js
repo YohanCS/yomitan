@@ -102,6 +102,15 @@ export class AnkiController {
         this._cardFormatRemoveName = querySelectorNotNull(document, '#anki-card-format-remove-name');
         /** @type {HTMLButtonElement} */
         this._cardFormatRemoveConfirmButton = querySelectorNotNull(document, '#anki-card-format-remove-confirm-button');
+
+        /** @type {HTMLInputElement} */
+        this._llmEnabledCheckbox = querySelectorNotNull(document, '#anki-llm-enabled');
+        /** @type {HTMLElement} */
+        this._llmSettingsContainer = querySelectorNotNull(document, '#anki-llm-settings');
+        /** @type {HTMLElement} */
+        this._llmApiKeyContainer = querySelectorNotNull(document, '#anki-llm-api-key-container');
+        /** @type {HTMLElement} */
+        this._llmPromptContainer = querySelectorNotNull(document, '#anki-llm-prompt-container');
     }
 
     /** @type {import('./settings-controller.js').SettingsController} */
@@ -168,6 +177,9 @@ export class AnkiController {
         this._cardFormatMaximumModal = this._modalController.getModal('anki-add-card-format-maximum');
         this._cardFormatDeleteButton.addEventListener('click', this._onCardFormatDeleteClick.bind(this), false);
         this._cardFormatRemoveConfirmButton.addEventListener('click', this._onCardFormatRemoveConfirm.bind(this), false);
+
+        this._llmEnabledCheckbox.addEventListener('change', this._onLlmEnabledChanged.bind(this), false);
+        this._onLlmEnabledChanged();
     }
 
     /**
@@ -210,6 +222,14 @@ export class AnkiController {
         this._ankiOptions.cardFormats[this._cardFormatIndex].icon = newIcon;
     }
 
+
+    /** */
+    _onLlmEnabledChanged() {
+        const enabled = this._llmEnabledCheckbox.checked;
+        this._llmSettingsContainer.hidden = !enabled;
+        this._llmApiKeyContainer.hidden = !enabled;
+        this._llmPromptContainer.hidden = !enabled;
+    }
 
     /** */
     async _updateOptions() {

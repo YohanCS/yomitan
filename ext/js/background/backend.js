@@ -189,6 +189,7 @@ export class Backend {
             ['getLanguageSummaries',         this._onApiGetLanguageSummaries.bind(this)],
             ['heartbeat',                    this._onApiHeartbeat.bind(this)],
             ['forceSync',                    this._onApiForceSync.bind(this)],
+            ['fetchLlmDefinition',           this._onApiFetchLlmDefinition.bind(this)],
         ]);
 
         /** @type {import('api').PmApiMap} */
@@ -1164,6 +1165,77 @@ export class Backend {
             throw e;
         }
         return void 0;
+    }
+
+    /**
+     * @param {import('api').ApiParam<'fetchLlmDefinition', 'expression'>} expression
+     * @returns {Promise<?string>}
+     */
+    async _onApiFetchLlmDefinition({expression}) {
+        const options = this._options;
+        if (options === null) { return null; }
+
+        const {enabled, provider, apiKey, customPrompt} = options.anki.llm;
+        if (!enabled || typeof apiKey !== 'string' || apiKey.length === 0) { return null; }
+
+        try {
+            let url = '';
+            let body = {};
+            const headers = {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${apiKey}`,
+            };
+
+            if (provider === 'deepseek') {
+                url = 'https://api.deepseek.com/chat/completions';
+                body = {
+                    model: 'deepseek-chat',
+                    messages: [
+                        {role: 'system', content: customPrompt},
+                        {role: 'user', content: expression},
+                    ],
+                    stream: false,
+                };
+            } else if (provider === 'gemini') {
+                // Gemini uses API key in the URL
+                url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+                delete headers.Authorization;
+                body = {
+                    contents: [{
+                        parts: [{
+                            text: `${customPrompt}\n\nWord: ${expression}`,
+                        }],
+                    }],
+                };
+            } else {
+                return null;
+            }
+
+            const response = await this._requestBuilder.fetchAnonymous(url, {
+                method: 'POST',
+                headers,
+                body: JSON.stringify(body),
+            });
+
+            if (!response.ok) {
+                const errorText = await response.text();
+                throw new Error(`LLM API error (${response.status}): ${errorText}`);
+            }
+
+            const data = await response.json();
+            let result = '';
+
+            if (provider === 'deepseek') {
+                result = data.choices[0].message.content;
+            } else if (provider === 'gemini') {
+                result = data.candidates[0].content.parts[0].text;
+            }
+
+            return result.trim();
+        } catch (e) {
+            log.error(e);
+            return null;
+        }
     }
 
     // Command handlers
